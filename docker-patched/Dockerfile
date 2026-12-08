@@ -2,8 +2,8 @@
 # full-text `where` fix (ArcadeData/arcadedb#15362), compiled from this branch, replace their originals in the engine jar.
 # Every other file of the image is the stock one.
 #
-# Build from the repository root:
-#   docker buildx build --platform linux/amd64,linux/arm64 -f docker-patched/Dockerfile -t <registry>/<name>:<tag> --push .
+#
+# Built and pushed by .github/workflows/patched-image.yml.
 ARG STOCK=arcadedata/arcadedb@sha256:2b9676951edc4c132ebe706c56cf1819c76a2cdf076389abe8be767456ca0f40
 
 FROM --platform=$BUILDPLATFORM eclipse-temurin:25-jdk AS build
