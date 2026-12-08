@@ -1,0 +1,27 @@
+# Publishes docker-patched/Dockerfile (the stock 26.12.1-SNAPSHOT image of build 20984a30 with the classes of the full-text
+# `where` fix, ArcadeData/arcadedb#15362, replaced) as platform/arcadedb:<tag>, through the platform's shared publishing
+# workflow: built for arm64, pushed to ECR and signed, as every service is. It runs when a tag such as
+# 26.12.1-20984a30-rfx.1 is pushed: the tag is the image tag, and names the base build and a revision of ours.
+#
+# pin: "false": a cell runs the build once the platform repository's ArcadeDB chart names the published tag and digest
+# in that cell's values file. Needs `arcadedb` in the registry's service images and the organisation's CI App secrets.
+name: release-patched-image
+
+on:
+  push:
+    tags:
+      - "*-rfx.*"
+
+jobs:
+  publish:
+    permissions:
+      id-token: write
+      contents: read
+      packages: read
+    uses: RangerAIDev/platform/.github/workflows/publish-service.yml@main
+    with:
+      service: arcadedb
+      tag: ${{ github.ref_name }}
+      dockerfile: docker-patched/Dockerfile
+      pin: "false"
+    secrets: inherit

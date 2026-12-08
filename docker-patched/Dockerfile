@@ -3,7 +3,7 @@
 # Every other file of the image is the stock one.
 #
 #
-# Built and pushed by .github/workflows/patched-image.yml.
+# Published by .github/workflows/release-patched-image.yml.
 ARG STOCK=arcadedata/arcadedb@sha256:2b9676951edc4c132ebe706c56cf1819c76a2cdf076389abe8be767456ca0f40
 
 FROM --platform=$BUILDPLATFORM eclipse-temurin:25-jdk AS build
